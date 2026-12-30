@@ -151,7 +151,8 @@ function shot(root,x,m,ox,oy){const r0=root.getBoundingClientRect(),X=v=>ox+(v-r
   if(e.tagName==='svg'){x.save();if(c.overflow!=='visible'){const h=e.closest('.hide-tail,.stretchy')?.getBoundingClientRect()||q,l=Math.max(q.left,h.left),r=Math.min(q.right,h.right);x.beginPath();x.rect(X(l),Y(q.top),(r-l)*m,q.height*m);x.clip()}for(const k of e.children)walk(k);x.restore();return}
   if(e.tagName==='IMG'){if(e.complete&&e.naturalWidth)x.drawImage(e,X(q.left),Y(q.top),q.width*m,q.height*m);return}
   if(!clear(c.backgroundColor)){x.fillStyle=c.backgroundColor;x.fillRect(X(q.left),Y(q.top),q.width*m,q.height*m)}
-  if(c.visibility!=='hidden')for(const [k,l,t,w,h] of[['Top',q.left,q.top,q.width,0],['Bottom',q.left,q.bottom,q.width,0],['Left',q.left,q.top,0,q.height],['Right',q.right,q.top,0,q.height]]){const b=parseFloat(c[`border${k}Width`]),s=c[`border${k}Style`],o=c[`border${k}Color`];if(!b||s==='none'||s==='hidden'||clear(o))continue;x.fillStyle=o;
+  if(c.borderTopLeftRadius==='50%'&&parseFloat(c.borderTopWidth)&&c.visibility!=='hidden'){const b=parseFloat(c.borderTopWidth)*m;x.strokeStyle=c.borderTopColor;x.lineWidth=b;x.beginPath();x.ellipse(X(q.left+q.width/2),Y(q.top+q.height/2),q.width*m/2-b/2,q.height*m/2-b/2,0,0,7);x.stroke()}
+  else if(c.visibility!=='hidden')for(const [k,l,t,w,h] of[['Top',q.left,q.top,q.width,0],['Bottom',q.left,q.bottom,q.width,0],['Left',q.left,q.top,0,q.height],['Right',q.right,q.top,0,q.height]]){const b=parseFloat(c[`border${k}Width`]),s=c[`border${k}Style`],o=c[`border${k}Color`];if(!b||s==='none'||s==='hidden'||clear(o))continue;x.fillStyle=o;
    w?x.fillRect(X(l),Y(k==='Top'?t:t-b),w*m,Math.max(1,b*m)):x.fillRect(X(k==='Left'?l:l-b),Y(t),Math.max(1,b*m),h*m)}
   for(const k of e.childNodes)k.nodeType===3?text(k,c):k.nodeType===1&&walk(k)};
  walk(root)}
